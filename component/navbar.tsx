@@ -138,7 +138,7 @@ export default function Navbar() {
               setIsOpen(!isOpen);
             }}
             className={`w-10 h-10 hamburger bg-white rounded-full relative
-       flex justify-center items-center
+       flex justify-center items-center cursor-pointer
             `}
           >
             <div

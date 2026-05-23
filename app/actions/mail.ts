@@ -1,4 +1,4 @@
-"use server"
+"use server";
 
 import { Transport } from "@/lib/nodemailer";
 
@@ -27,7 +27,7 @@ export async function Mail(user: User) {
       }),
 
       Transport.sendMail({
-        from: process.env.EMAIL_USER!,
+        from: `Aman Choudhary <${process.env.EMAIL_USER!}>`,
         to: user.email,
         subject: "We’ve received your message",
         html: `

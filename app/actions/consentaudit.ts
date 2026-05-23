@@ -7,27 +7,23 @@ interface Consent {
   userAgent: string;
 }
 
-interface Props {
-  consent: Consent;
-}
-
-export async function SaveConsent({ consent }: Props) {
-  if (!consent.consentId || !consent.status || !consent.userAgent) {
+export async function AuditConsent({ consentId, status, userAgent }: Consent) {
+  if (!consentId || !status || !userAgent) {
     throw new Error("Missing required consent fields");
   }
   try {
     await prisma.auditLog.upsert({
       where: {
-        consentId: consent.consentId,
+        consentId: consentId,
       },
       update: {
-        status: consent.status,
-        userAgent: consent.userAgent,
+        status: status,
+        userAgent: userAgent,
       },
       create: {
-        consentId: consent.consentId,
-        status: consent.status,
-        userAgent: consent.userAgent,
+        consentId: consentId,
+        status: status,
+        userAgent: userAgent,
       },
     });
     return { success: true };

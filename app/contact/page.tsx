@@ -1,21 +1,80 @@
 "use client";
 
 import { Mail, Phone, SendHorizontal } from "lucide-react";
-import { useRef, useActionState } from "react";
+import {
+  useState,
+  useRef,
+  useActionState,
+  useEffect,
+  startTransition,
+} from "react";
 import { FormAction } from "@/app/actions/formaction";
 import Link from "next/link";
 import Image from "next/image";
 import { socials } from "@/constant/constant";
 import { gsap, useGSAP } from "@/gsapConfig";
 import isMobile from "@/hook/windowResize";
+import Cookies from "js-cookie";
 
 export default function Contact() {
+  const [hasConsented, setConsented] = useState<boolean>(false);
+
+  const [form, runServerAction, isPending] = useActionState(FormAction, {
+    success: false,
+  });
+  const formRef = useRef<HTMLFormElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
   const mobile = isMobile();
 
-  const [form, formAction, isPending] = useActionState(FormAction, {
-    success: false,
-  });
+  // open cookie banner on initial page load if cookie not present
+  useEffect(() => {
+    const syncConsent = () => {
+      const cookie = Cookies.get("portfolio_consent");
+      if (!cookie) {
+        setConsented(false);
+        setTimeout(() => {
+          window.dispatchEvent(new Event("cookie-open"));
+        }, 100);
+        return;
+      }
+
+      try {
+        const parse = JSON.parse(cookie);
+        setConsented(parse.status === "granted");
+      } catch (err) {
+        console.log("cookie parse error", err);
+        setConsented(false);
+      }
+    };
+    syncConsent();
+
+    window.addEventListener("cookie-update", syncConsent);
+    return () => window.removeEventListener("cookie-update", syncConsent);
+  }, []);
+
+  useEffect(() => {
+    if (form?.success) {
+      formRef.current?.reset();
+
+      console.log("Form submitted and cleared!");
+    }
+  }, [form]);
+
+  // form submit
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!hasConsented) {
+      setTimeout(() => {
+        window.dispatchEvent(new Event("cookie-open"));
+      }, 100);
+      return;
+    }
+    const formData = new FormData(event.currentTarget);
+
+    startTransition(() => {
+      runServerAction(formData);
+    });
+  };
 
   useGSAP(() => {
     if (!iconRef.current) return;
@@ -52,7 +111,7 @@ export default function Contact() {
         </div>
       </div>
       <div className="md:w-[50%] ">
-        <form action={formAction} className="md:mt-20 ">
+        <form ref={formRef} onSubmit={handleSubmit} className="md:mt-20 ">
           <div className="flex justify-center">
             <div className="w-[50%] m-2 mr-1">
               <label htmlFor="name" className="text-white">
@@ -92,7 +151,7 @@ export default function Contact() {
               type="text"
               maxLength={15}
               inputMode="numeric"
-              pattern="[0-9+]*"
+              pattern="^\+?[0-9]{7,15}$"
               className="w-full py-2 border-b-2 text-sm"
               onChange={(e) => {
                 let value = e.currentTarget.value.replace(/[^0-9+]/g, "");

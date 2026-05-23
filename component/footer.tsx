@@ -1,10 +1,19 @@
+"use client";
+
 import { pageLink, socials } from "@/constant/constant";
 import Link from "next/link";
 import LoopingText from "./loopingtext";
 
 export default function Footer() {
+  const handleConsent = () => {
+    if (typeof window !== undefined) {
+      window.setTimeout(() => {
+        window.dispatchEvent(new Event("cookie-open"));
+      }, 100);
+    }
+  };
   return (
-    <div className=" p-5 pt-10 sm:p-15 sm:pt-32  rounded-t-4xl  ">
+    <div className=" p-5 pt-10 sm:p-15 sm:pt-32  rounded-t-4xl  relative">
       <div>
         <p className="text-sm md:text-xl mb-2 ">REACH OUT ANYTIME</p>
         <a href="mailto:codeac200@gmail.com?subject=Hello&body=I%20want%20to%20connect">
@@ -60,6 +69,22 @@ export default function Footer() {
         <div>
           <LoopingText />
         </div>
+      </div>
+
+      <div className="w-full h-5 text-sm  text-white  flex justify-center absolute left-0 bottom-2 z-200 ">
+        <button className="px-3 border-r ">
+          {" "}
+          <Link href={`/privacypolicy`}>Privacy Policy</Link>
+        </button>
+        <button
+          onClick={() => {
+            handleConsent();
+          }}
+          id="manage-cookies-btn"
+          className="px-3 footer-link-style"
+        >
+          Manage Cookie Preferences
+        </button>
       </div>
     </div>
   );
