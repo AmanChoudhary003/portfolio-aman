@@ -3,6 +3,12 @@ import { useRef, useEffect } from "react";
 
 import { homeServiceSection } from "@/constant/constant";
 import { gsap, useGSAP, SplitText } from "@/gsapConfig";
+<<<<<<< HEAD
+=======
+
+
+
+>>>>>>> 8524219 (project thumbnail updates)
 export default function Service() {
   const serviceRef = useRef<HTMLDivElement | null>(null);
 
