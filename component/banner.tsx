@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import Image from "next/image";
 
 import { gsap, useGSAP } from "@/gsapConfig";
@@ -6,40 +5,6 @@ import { gsap, useGSAP } from "@/gsapConfig";
 import isMobile from "@/hook/windowResize";
 
 export default function Banner() {
-=======
-"use client";
-
-import Image from "next/image";
-
-import { gsap, useGSAP } from "@/gsapConfig";
-import { useState, useEffect } from "react";
-import isMobile from "@/hook/windowResize";
-import Cookies from "js-cookie";
-export default function Banner() {
-  const [isOpen, setOpen] = useState(false);
-
-  useEffect(() => {
-    // Show banner automatically if no consent has been saved yet
-    const existing = Cookies.get("portfolio_consent");
-    if (!existing) {
-      setOpen(true);
-    }
-
-    const handleOpen = () => setOpen(true);
-    window.addEventListener("cookie_open", handleOpen);
-    return () => window.removeEventListener("cookie_open", handleOpen);
-  }, []);
-
-  const handleChoice = (status: "granted" | "denied") => {
-    Cookies.set("portfolio_consent", JSON.stringify({ status }), {
-      expires: 180,
-      sameSite: "lax",
-    });
-
-    setOpen(false);
-    window.dispatchEvent(new Event("cookie_update"));
-  };
->>>>>>> 8524219 (project thumbnail updates)
   const mobile = isMobile();
   useGSAP(() => {
     const tl = gsap.timeline({
@@ -60,11 +25,7 @@ export default function Banner() {
   return (
     <div
       id="banner"
-<<<<<<< HEAD
       className=" w-full h-100 sm:min-h-screen p-5 sm:p-15 relative flex items-center justify-center  rounded-4xl overflow-hidden"
-=======
-      className=" w-full h-100 sm:min-h-screen p-5 sm:p-15 relative flex items-center justify-center  rounded-4xl overflow-hidden will-change-transform"
->>>>>>> 8524219 (project thumbnail updates)
     >
       <Image
         src={`/images/bannerbackground.png`}

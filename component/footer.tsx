@@ -71,11 +71,7 @@ export default function Footer() {
         </div>
       </div>
 
-<<<<<<< HEAD
       <div className="w-full h-5 text-sm  text-white  flex justify-center absolute left-0 bottom-2 z-200 ">
-=======
-      <div className="w-full h-5  pt-5 sm:pt-0 text-sm  text-white  flex justify-center absolute left-0 bottom-2 z-200 ">
->>>>>>> 8524219 (project thumbnail updates)
         <button className="px-3 border-r ">
           {" "}
           <Link href={`/privacypolicy`}>Privacy Policy</Link>
@@ -85,11 +81,7 @@ export default function Footer() {
             handleConsent();
           }}
           id="manage-cookies-btn"
-<<<<<<< HEAD
           className="px-3 footer-link-style"
-=======
-          className="px-3  footer-link-style"
->>>>>>> 8524219 (project thumbnail updates)
         >
           Manage Cookie Preferences
         </button>

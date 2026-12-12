@@ -91,30 +91,18 @@ export const homeServiceSection = [
 export const workSectionData = [
   {
     name: "Kochhars Media Planners",
-<<<<<<< HEAD
-=======
-    imgSrc: "1.webp",
->>>>>>> 8524219 (project thumbnail updates)
     date: "2025",
     desc: "Web design",
     link: "https://kochharsmediaplanners.com",
   },
   {
     name: "Aashidesignz",
-<<<<<<< HEAD
-=======
-    imgSrc: "4.webp",
->>>>>>> 8524219 (project thumbnail updates)
     date: "2025",
     desc: "Web design",
     link: "https://aashidesignz.com",
   },
   {
     name: "Examhub",
-<<<<<<< HEAD
-=======
-    imgSrc: "5.webp",
->>>>>>> 8524219 (project thumbnail updates)
     date: "2024",
     desc: "Web App",
     link: "",
@@ -127,31 +115,10 @@ export const workSectionData = [
   // },
   {
     name: "Portfolio",
-<<<<<<< HEAD
-=======
-    imgSrc: "2.webp",
->>>>>>> 8524219 (project thumbnail updates)
     date: "2026",
     desc: "Web design",
     link: "",
   },
-<<<<<<< HEAD
-=======
-  {
-    name: "jeevayugen",
-    imgSrc: "7.jpeg",
-    date: "2026",
-    desc: "Web App",
-    link: "",
-  },
-  {
-    name: "dotvisible",
-    imgSrc: "6.webp",
-    date: "2026",
-    desc: "landing page",
-    link: "www.dotvisible.in",
-  },
->>>>>>> 8524219 (project thumbnail updates)
 ];
 
 export const testimonial = [
