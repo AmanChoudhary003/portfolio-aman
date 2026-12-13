@@ -35,19 +35,19 @@ export default function ProjectSection() {
   );
 
   return (
-    <div ref={projectRef} className="grid sm:grid-cols-2">
+    <div ref={projectRef} className="mt-10 flex items-center justify-center flex-wrap">
       {workSectionData.map((work, index) => {
         return (
-          <div key={index} className="p-5 col-span-1 ">
+          <div key={index} className="w-120  m-5  ">
             <Link target={work.link ? "_blank" : ""} href={work.link || "/"}>
-              <div className="w-full h-70 md:h-100 relative overflow-hidden rounded-2xl">
+              <div className="w-full h-70 md:h-100  relative overflow-hidden rounded-2xl">
                 <Image
-                  src={`/images/jflidhg.jpeg`}
+                  src={`/images/work/${work.imgSrc}`}
                   fill
-                  sizes="30vw"
+                  sizes="50vw"
                   alt="project Img"
                   loading="eager"
-                  className=" transition-all duration-300 hover:scale-105"
+                  className="transition-all duration-300 hover:scale-105"
                 />
               </div>
             </Link>

@@ -52,6 +52,16 @@ export const companyLogos = [
   "16.svg",
   "17.svg",
   "18.svg",
+  "20.webp",
+  "21.webp",
+  "22.webp",
+  "23.webp",
+  "24.webp",
+  "25.webp",
+  "26.webp",
+  "27.webp",
+  "28.webp",
+  "29.webp",
 ];
 
 export const homeServiceSection = [
@@ -91,18 +101,21 @@ export const homeServiceSection = [
 export const workSectionData = [
   {
     name: "Kochhars Media Planners",
+    imgSrc: "1.webp",
     date: "2025",
     desc: "Web design",
     link: "https://kochharsmediaplanners.com",
   },
   {
     name: "Aashidesignz",
+    imgSrc: "4.webp",
     date: "2025",
     desc: "Web design",
     link: "https://aashidesignz.com",
   },
   {
     name: "Examhub",
+    imgSrc: "5.webp",
     date: "2024",
     desc: "Web App",
     link: "",
@@ -115,9 +128,24 @@ export const workSectionData = [
   // },
   {
     name: "Portfolio",
+    imgSrc: "2.webp",
     date: "2026",
     desc: "Web design",
     link: "",
+  },
+  {
+    name: "jeevayugen",
+    imgSrc: "7.jpeg",
+    date: "2026",
+    desc: "Web App",
+    link: "",
+  },
+  {
+    name: "dotvisible",
+    imgSrc: "6.webp",
+    date: "2026",
+    desc: "landing page",
+    link: "https://dotvisible.in",
   },
 ];
 

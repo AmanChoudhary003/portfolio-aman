@@ -37,7 +37,7 @@ export default function Banner() {
         loading="eager"
       />
 
-      <h2 className="highlightFont text-4xl sm:text-6xl md:text-8xl text-center font-bold text-white">
+      <h2 className="highlightFont text-4xl sm:text-8xl lg:text-[10rem] text-center font-bold text-white">
         Let’s Create <br />{" "}
         <span className="ml-30 sm:ml-50">
           Something <br /> Amazing{" "}
